@@ -82,9 +82,6 @@
   .viewport{ position:fixed; inset:0; overflow:hidden; display:grid; place-items:center; cursor:grab; touch-action:none; }
   .viewport.dragging{ cursor:grabbing; }
   .frame{ flex:none; transform-origin:center center; will-change:auto; }
-  .zoom-ctl{ position:fixed; right:16px; bottom:16px; display:flex; gap:8px; z-index:5; }
-  .zoom-ctl button{ width:40px; height:40px; border-radius:50%; border:1px solid #c3cddd; background:#fff; color:#263a79; font:600 20px/1 system-ui,sans-serif; cursor:pointer; box-shadow:0 2px 8px rgba(40,70,110,.2); }
-  .zoom-ctl button:focus-visible{ outline:2px solid #263a79; outline-offset:2px; }
 </style>
 </head>
 <body>
@@ -132,11 +129,6 @@
 </div></div>
 </div>
 
-<div class="zoom-ctl">
-  <button type="button" id="zout" aria-label="ซูมออก">&minus;</button>
-  <button type="button" id="zreset" aria-label="รีเซ็ต" style="font-size:12px">1:1</button>
-  <button type="button" id="zin" aria-label="ซูมเข้า">+</button>
-</div>
 <script>
 (function(){
   var vp=document.getElementById('vp'), fr=vp.querySelector('.frame');
@@ -178,9 +170,7 @@
   function up(e){ pts.delete(e.pointerId); lastDist=0; lastMid=null; if(!pts.size) vp.classList.remove('dragging'); }
   vp.addEventListener('pointerup',up); vp.addEventListener('pointercancel',up);
   vp.addEventListener('dblclick',function(e){ if(z>1.01){z=1;x=0;y=0;apply();} else zoomAt(3,e.clientX,e.clientY); });
-  document.getElementById('zin').onclick=function(){ zoomAt(z*1.5,innerWidth/2,innerHeight/2); };
-  document.getElementById('zout').onclick=function(){ zoomAt(z/1.5,innerWidth/2,innerHeight/2); };
-  document.getElementById('zreset').onclick=function(){ z=1;x=0;y=0;apply(); };
+
   addEventListener('resize',function(){ fit(); apply(); });
   fit(); apply();
 
